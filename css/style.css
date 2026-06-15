@@ -1,0 +1,960 @@
+/* Kia Website - Modern Unique GUI */
+:root {
+  --kia-red: #c41e3a;
+  --kia-red-dark: #9a1830;
+  --kia-black: #0d0d0d;
+  --kia-gray: #1a1a1a;
+  --kia-light: #f5f5f5;
+  --kia-white: #ffffff;
+  --text-muted: #888;
+  --border-subtle: rgba(255,255,255,0.08);
+  --shadow: 0 4px 24px rgba(0,0,0,0.15);
+  --radius: 8px;
+  --radius-lg: 12px;
+  --font-main: 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--kia-light);
+  color: var(--kia-black);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s, opacity 0.2s;
+}
+a:hover { color: var(--kia-red); opacity: 0.9; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ========== HEADER ========== */
+.site-header {
+  background: var(--kia-black);
+  color: var(--kia-white);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow);
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-left, .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-left a, .nav-right a {
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: var(--radius);
+}
+.nav-left a:hover, .nav-right a:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--kia-white);
+}
+.header-logo {
+  height: 40px;
+  width: auto;
+}
+.header-logo img { height: 100%; width: auto; }
+
+/* ========== HERO / BANNER ========== */
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--kia-gray);
+}
+.hero-section {
+  position: relative;
+  background: var(--kia-gray);
+  overflow: hidden;
+  min-height: 70vh;
+  height: 70vh;
+}
+.hero-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.hero-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.hero-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 10%;
+  color: var(--kia-white);
+  background: linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.05) 55%, transparent 100%);
+}
+.hero-overlay h1 {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+}
+.hero-overlay p {
+  max-width: 480px;
+  margin-bottom: 18px;
+  font-size: 1rem;
+}
+.hero-dots {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, width 0.2s;
+}
+.hero-dot.is-active {
+  background: var(--kia-red);
+  width: 22px;
+  transform: translateY(-1px);
+}
+
+/* ========== SECTIONS ========== */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: var(--kia-black);
+}
+
+/* ========== CARDS GRID (Cars) ========== */
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 28px;
+}
+.car-card {
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.car-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+}
+.car-card-image {
+  height: 220px;
+  overflow: hidden;
+  background: var(--kia-gray);
+}
+.car-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.car-card-body {
+  padding: 24px;
+}
+.car-card-body h2 {
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+  color: var(--kia-black);
+}
+.car-card-body .price {
+  color: var(--kia-red);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+.car-card-body p {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.5;
+}
+
+/* ========== ALTERNATING ROWS (legacy-style cars section) ========== */
+.cars-row {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto 32px;
+  padding: 0 24px;
+  flex-wrap: wrap;
+}
+.cars-row .car-image-wrap {
+  flex: 1 1 45%;
+  min-width: 280px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.cars-row .car-image-wrap img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+.cars-row .car-desc {
+  flex: 1 1 45%;
+  min-width: 280px;
+  background: var(--kia-white);
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cars-row .car-desc h2 { margin-bottom: 12px; font-size: 1.5rem; }
+.cars-row .car-desc .price { color: var(--kia-red); font-weight: 600; margin-bottom: 12px; }
+.cars-row:nth-child(even) { flex-direction: row-reverse; }
+
+.car-actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ========== CAR DETAIL ========== */
+.car-detail {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 32px;
+}
+.car-detail-media img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.car-detail-info h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+.car-detail-info .price {
+  color: var(--kia-red);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.car-detail-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary {
+  background: var(--kia-red);
+  color: var(--kia-white);
+}
+.btn-primary:hover {
+  background: var(--kia-red-dark);
+  color: var(--kia-white);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--kia-red);
+  border: 2px solid var(--kia-red);
+}
+.btn-outline:hover {
+  background: var(--kia-red);
+  color: var(--kia-white);
+}
+
+/* ========== FOOTER ========== */
+.site-footer {
+  background: var(--kia-black);
+  color: var(--kia-white);
+  margin-top: 60px;
+}
+.footer-logo-bar {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.footer-logo-bar img { height: 44px; width: auto; }
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 32px;
+}
+.footer-col h3 {
+  font-size: 1rem;
+  margin-bottom: 16px;
+  color: var(--kia-white);
+}
+.footer-col h5, .footer-col a {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: block;
+}
+.footer-col a:hover { color: var(--kia-white); }
+.footer-bottom {
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ========== FORMS ========== */
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-family: inherit;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--kia-red);
+  box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.15);
+}
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 32px;
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+/* ========== PAGE HERO (inner pages) ========== */
+.page-hero {
+  height: 320px;
+  background: linear-gradient(135deg, var(--kia-gray) 0%, var(--kia-black) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--kia-white);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+/* ========== UTILITIES ========== */
+.text-center { text-align: center; }
+.mt-2 { margin-top: 16px; }
+.mb-2 { margin-bottom: 16px; }
+.alert {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+}
+.alert-success { background: #d4edda; color: #155724; }
+.alert-error { background: #f8d7da; color: #721c24; }
+
+/* ========== CART / CHECKOUT / ORDERS / WISHLIST ========== */
+.cart-item,
+.order-card,
+.wishlist-card {
+  display: flex;
+  gap: 24px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--kia-white);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.cart-item-media,
+.order-media,
+.wishlist-media {
+  flex: 0 0 180px;
+}
+.cart-item-media img,
+.order-media img,
+.wishlist-media img {
+  width: 100%;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+.cart-item-info,
+.order-info,
+.wishlist-info {
+  flex: 1;
+}
+.cart-actions,
+.wishlist-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.checkout-summary {
+  margin-bottom: 24px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: #fafafa;
+  border: 1px solid #eee;
+}
+.orders-list,
+.wishlist-list {
+  margin-top: 16px;
+}
+
+/* ========== PAGE-SPECIFIC LAYOUTS (Services, Features, Buy, About, Kia Connect, Contact) ========== */
+
+/* Services */
+.services {
+  max-width: 1200px;
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.services img {
+  width: 100%;
+  max-height: 380px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+.services1 {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 24px;
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.services1 h1 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+.services1 h4 {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.services1 ul {
+  padding-left: 20px;
+  margin-top: 8px;
+}
+.services1 li {
+  margin-bottom: 6px;
+}
+.services-boxer {
+  max-width: 1200px;
+  margin: 16px auto;
+  padding: 0 24px;
+}
+.services-boxer img {
+  width: 100%;
+  max-height: 320px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+.services-box1 {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.services-box-1 {
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.services-box_1 img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.services-box__1 {
+  padding: 18px 20px 20px;
+}
+.services-box__1 h1 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+.services-box__1 p {
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* Features */
+.features {
+  max-width: 900px;
+  margin: 32px auto 8px;
+  padding: 24px;
+  text-align: center;
+}
+.features h1 {
+  font-size: 2rem;
+  line-height: 1.3;
+}
+.features-box {
+  max-width: 1200px;
+  margin: 0 auto 32px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.features-box1 {
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.features-box2 img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.features-box3 {
+  padding: 18px 20px 20px;
+}
+.features-box3 h1 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+.features-box3 p {
+  font-size: 0.95rem;
+  color: #444;
+}
+.features-boxer1 img,
+.features-boxer4 img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+}
+.features-boxer2,
+.features-boxer3 {
+  max-width: 900px;
+  margin: 16px auto 32px;
+  padding: 24px;
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.features1,
+.features2,
+.features3 {
+  max-width: 900px;
+  margin: 40px auto 16px;
+  text-align: center;
+}
+.features-box5 {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.features-box-1 img,
+.features-box-2 img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.features-box-2 {
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+}
+
+/* Buy page */
+.buy {
+  max-width: 1200px;
+  margin: 32px auto;
+  padding: 0 24px;
+  position: relative;
+  color: var(--kia-white);
+}
+.buy img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.buy h1,
+.buy h2,
+.buy p {
+  position: absolute;
+  left: 12%;
+}
+.buy h1 {
+  bottom: 110px;
+  font-size: 2.2rem;
+}
+.buy h2 {
+  bottom: 78px;
+  font-size: 1.2rem;
+}
+.buy p {
+  bottom: 46px;
+  font-size: 0.95rem;
+}
+.buy-box,
+.buy-box2,
+.buy-box3,
+.buy-box4,
+.buy-box5,
+.buy-box6,
+.buy-box7,
+.buy-box8,
+.buy-box9 {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+}
+.buy-box,
+.buy-box3,
+.buy-box4,
+.buy-box6 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  align-items: center;
+}
+.buy1 img,
+.buy-box2 img,
+.buy-box4 img,
+.buy-box5 img,
+.buy-box6 img,
+.buy-box7 img,
+.buy-box8 img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.buy-left,
+.buy-left1,
+.buy-left2,
+.buy-left3,
+.buy-right,
+.buy-right1,
+.buy-right2,
+.buy-right3 {
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 18px 20px 20px;
+}
+.buy-left p,
+.buy-left1 p,
+.buy-left2 p,
+.buy-left3 p {
+  font-weight: 600;
+  color: var(--kia-red);
+  margin-bottom: 4px;
+}
+.buy-left h1,
+.buy-left1 h1,
+.buy-left2 h1,
+.buy-left3 h1 {
+  margin-bottom: 8px;
+}
+.buy-right h4,
+.buy-right1 h4,
+.buy-right2 h4,
+.buy-right3 h4 {
+  font-size: 0.95rem;
+  color: #444;
+}
+.buy-box1 {
+  max-width: 900px;
+  margin: 16px auto 24px;
+  padding: 12px 20px;
+  background: #fafafa;
+  border-radius: var(--radius);
+  border: 1px solid #eee;
+  text-align: center;
+}
+
+/* About page */
+.about {
+  max-width: 1200px;
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.about img {
+  width: 100%;
+  max-height: 380px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+.about-boxer {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 24px;
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.about-boxer h1 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+.about-box {
+  max-width: 900px;
+  margin: 8px auto 16px;
+  padding: 0 24px;
+}
+.about-box p {
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+.about-box h1 {
+  font-size: 1.8rem;
+}
+.about-box1 {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+}
+.about-box1 img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+.about-box2 {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.about-box-1 {
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 18px 20px 20px;
+}
+
+/* Kia Connect */
+.kiaconnect {
+  max-width: 1200px;
+  margin: 32px auto 0;
+  padding: 0 24px;
+}
+.kiaconnect .hero-video {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.kiaconnect-box1 {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.kiaconnect-left,
+.kiaconnect-middle,
+.kiaconnect-right {
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 18px 20px 20px;
+  text-align: center;
+}
+.kiaconnect-left img,
+.kiaconnect-middle img,
+.kiaconnect-right img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+}
+.kiaconnect-box2 {
+  max-width: 900px;
+  margin: 24px auto 16px;
+  text-align: center;
+}
+.kiaconnect-box-1 {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.kiaconnect-box-2 {
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.kiaconnect-box-3 img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.kiaconnect-box-4 {
+  padding: 16px 18px 18px;
+}
+
+/* Contact page */
+.contact-page-wrapper {
+  max-width: 1200px;
+  margin: 32px auto 40px;
+  padding: 0 24px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 32px;
+}
+.contact-info-card {
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 24px 24px 22px;
+}
+.contact-info-card h2 {
+  margin-bottom: 10px;
+}
+.contact-info-card p {
+  font-size: 0.95rem;
+  color: #444;
+}
+.contact-form-card {
+  background: var(--kia-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 24px 24px 22px;
+}
+
+/* ========== USER NAV (Login/Register) ========== */
+.user-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.user-nav a {
+  font-size: 0.9rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .header-inner { flex-wrap: wrap; height: auto; padding: 12px; }
+  .nav-left, .nav-right { flex-wrap: wrap; justify-content: center; }
+  .section { padding: 32px 16px; }
+  .cars-row { flex-direction: column !important; }
+  .cars-row .car-image-wrap, .cars-row .car-desc { min-width: 100%; }
+  .hero-overlay {
+    padding: 0 7%;
+    align-items: flex-start;
+  }
+  .hero-overlay h1 {
+    font-size: 1.8rem;
+  }
+  .car-detail {
+    grid-template-columns: 1fr;
+  }
+  .cart-item,
+  .order-card,
+  .wishlist-card {
+    flex-direction: column;
+  }
+}
+
+/* ========== LEGACY CLASSES (keep for existing content) ========== */
+.headline { background: var(--kia-black); color: #fff; }
+.headleft, .headright { color: #fff; }
+.headleft ul, .headright ul { list-style: none; padding: 0; margin: 0; }
+.headleft ul li, .headright ul li { display: inline-block; padding: 10px; }
+.imagebar img { height: 50px; width: auto; }
+.box { padding: 24px 0; }
+.footer, .footer1, .footer2 { background: var(--kia-black); color: #fff; }
+.t1 h3, .t1 h5 { margin: 8px 0; }
+.services img, .about img { width: 100%; max-height: 500px; object-fit: cover; }
+.services1, .features, .about-boxer { padding: 24px; max-width: 900px; margin: 0 auto; }
+.contact_us { max-width: 600px; margin: 24px auto; padding: 24px; text-align: center; }
+.row:after { content: ""; display: table; clear: both; }
+.col-25 { float: left; width: 25%; margin-top: 6px; }
+.col-75 { float: left; width: 75%; margin-top: 6px; }
+@media (max-width: 600px) { .col-25, .col-75 { width: 100%; } }
